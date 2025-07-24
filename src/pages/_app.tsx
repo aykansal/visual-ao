@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import * as introJs from "intro.js"
 import { onChange, refresh, steps, tutorial } from "@/tutorial";
 import { ThemeProvider } from "@/components/theme-provider";
+import { NoSSR } from "@/components/no-ssr";
 
 
 export default function App({ Component, pageProps }: AppProps) {
@@ -27,7 +28,12 @@ export default function App({ Component, pageProps }: AppProps) {
   //   })()
   // }, [])
 
-  return <ArweaveWalletKit
+  return <NoSSR fallback={
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="animate-pulse">Loading...</div>
+    </div>
+  }>
+    <ArweaveWalletKit
     config={{
       permissions: ["ACCESS_ADDRESS", "SIGN_TRANSACTION"],
       ensurePermissions: true,
@@ -46,6 +52,7 @@ export default function App({ Component, pageProps }: AppProps) {
     <ThemeProvider
       attribute="class"
       defaultTheme="light"
+      enableSystem={false}
       disableTransitionOnChange={false}
     >
       <Steps
@@ -67,4 +74,5 @@ export default function App({ Component, pageProps }: AppProps) {
       <Toaster />
     </ThemeProvider>
   </ArweaveWalletKit>
+  </NoSSR>
 }

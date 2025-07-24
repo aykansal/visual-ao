@@ -8,12 +8,18 @@ const commitHash = execSync('git log --pretty=format:"%h" -n1')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
+  // output: "export",
   basePath: "",
   transpilePackages: ["react-blockly"],
   images: {
     unoptimized: true
-  }, env: { commitHash, version: packageJson.version }
+  }, 
+  env: { commitHash, version: packageJson.version },
+  reactStrictMode: false, // Disable strict mode to reduce hydration warnings
+  experimental: {
+    // Improve hydration handling
+    optimizeServerReact: false,
+  }
 };
 
 export default nextConfig;

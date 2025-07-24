@@ -6,7 +6,7 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <title>Visual AO</title>
+        {/* <title>Visual AO</title> */}
         <Script type="module" src="https://analytics_arlink.ar.io/browser.js"
           data-process-id="kbKE34Qy2RMHUktFf4hMOoXy9zv1muMg-l3ggHn6jjY"
           data-track-url-hashes="true"

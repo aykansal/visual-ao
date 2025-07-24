@@ -6,6 +6,10 @@ export function addNode(type: TNodeType, extraDetail?: {}) {
     dispatchEvent(new CustomEvent("add-node", { detail: { type, ...extraDetail } }))
 }
 
+export function addWorkflow(nodes: Node[], edges: Edge[]) {
+    dispatchEvent(new CustomEvent("add-workflow", { detail: { nodes, edges } }))
+}
+
 export function deleteNode(id: string, extraDetail?: {}) {
     dispatchEvent(new CustomEvent("delete-node", { detail: { id, ...extraDetail } }))
 }

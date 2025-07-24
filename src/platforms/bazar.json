@@ -1,0 +1,52 @@
+{
+  "name": "Bazar",
+  "description": "A platform for decentralized commerce.",
+  "functions": [
+    {
+      "name": "createToken",
+      "description": "Creates a new token with specified parameters.",
+      "parameters": [
+        { "name": "name", "type": "string", "required": true },
+        { "name": "ticker", "type": "string", "required": true },
+        { "name": "totalSupply", "type": "number", "required": true }
+      ],
+      "nodeType": "token"
+    },
+    {
+      "name": "airdrop",
+      "description": "Airdrops a specified amount of tokens to the message sender.",
+      "parameters": [
+        { "name": "amount", "type": "number", "required": true }
+      ],
+      "nodeType": "send-message"
+    },
+    {
+      "name": "handleMessage",
+      "description": "Handles incoming messages with custom logic.",
+      "parameters": [
+        { "name": "action", "type": "string", "required": true },
+        { "name": "customLogic", "type": "string", "required": false }
+      ],
+      "nodeType": "handler"
+    },
+    {
+      "name": "conditionalAction",
+      "description": "Executes different actions based on conditions.",
+      "parameters": [
+        { "name": "condition", "type": "string", "required": true },
+        { "name": "action", "type": "string", "required": true }
+      ],
+      "nodeType": "conditional"
+    },
+    {
+      "name": "createLoop",
+      "description": "Creates a loop to repeat actions based on conditions.",
+      "parameters": [
+        { "name": "condition", "type": "string", "required": true },
+        { "name": "startIndex", "type": "number", "required": false },
+        { "name": "endIndex", "type": "number", "required": false }
+      ],
+      "nodeType": "loop"
+    }
+  ]
+}

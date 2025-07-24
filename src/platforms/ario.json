@@ -1,0 +1,44 @@
+{
+  "name": "Ario",
+  "description": "A platform for decentralized automation and workflows.",
+  "functions": [
+    {
+      "name": "createAutomatedToken",
+      "description": "Creates a token with automated features and smart contract capabilities.",
+      "parameters": [
+        { "name": "name", "type": "string", "required": true },
+        { "name": "ticker", "type": "string", "required": true },
+        { "name": "totalSupply", "type": "number", "required": true },
+        { "name": "autoMint", "type": "boolean", "required": false }
+      ],
+      "nodeType": "token"
+    },
+    {
+      "name": "automatedHandler",
+      "description": "Creates an automated message handler that responds to specific triggers.",
+      "parameters": [
+        { "name": "triggerAction", "type": "string", "required": true },
+        { "name": "responseAction", "type": "string", "required": true }
+      ],
+      "nodeType": "handler"
+    },
+    {
+      "name": "scheduleTask",
+      "description": "Schedules a recurring task based on time or conditions.",
+      "parameters": [
+        { "name": "interval", "type": "string", "required": true },
+        { "name": "task", "type": "string", "required": true }
+      ],
+      "nodeType": "loop"
+    },
+    {
+      "name": "smartConditional",
+      "description": "Creates intelligent conditional logic with multiple branches.",
+      "parameters": [
+        { "name": "conditions", "type": "string", "required": true },
+        { "name": "outcomes", "type": "string", "required": true }
+      ],
+      "nodeType": "conditional"
+    }
+  ]
+}

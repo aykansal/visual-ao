@@ -13,6 +13,24 @@ export type AOMessage = {
 
 export type OutputType = { type: "output" | "error" | "success" | "info" | "warning", message: string, preMessage?: string, aoMessage?: AOMessage };
 
+export type ChatMessage = {
+    id: string;
+    type: "user" | "agent";
+    content: string;
+    timestamp: Date;
+    metadata?: {
+        isThinking?: boolean;
+        needsConfirmation?: boolean;
+        graphUpdate?: boolean;
+        workflowGenerated?: boolean;
+        nodesCount?: number;
+        edgesCount?: number;
+        isError?: boolean;
+    };
+};
+
+export type AgentState = "idle" | "thinking" | "executing" | "waiting_for_user";
+
 interface GlobalState {
     consoleRef: React.RefObject<ImperativePanelHandle> | null;
     sidebarRef: React.RefObject<ImperativePanelHandle> | null;
@@ -45,6 +63,23 @@ interface GlobalState {
     resetNodes: () => void;
 
     resetNode: (id: string) => void;
+
+    // Co-pilot chat functionality
+    chatHistory: ChatMessage[];
+    addChatMessage: (message: ChatMessage) => void;
+    removeChatMessage: (messageId: string) => void;
+    clearChatHistory: () => void;
+    isAgentActive: boolean;
+    setIsAgentActive: (active: boolean) => void;
+    agentState: AgentState;
+    setAgentState: (state: AgentState) => void;
+    isChatPanelOpen: boolean;
+    setIsChatPanelOpen: (open: boolean) => void;
+
+    // AI Copilot platform selection
+    selectedPlatforms: string[];
+    setSelectedPlatforms: (platforms: string[]) => void;
+    togglePlatform: (platform: string) => void;
 }
 
 export const useGlobalState = create<GlobalState>()((set) => ({
@@ -88,4 +123,30 @@ export const useGlobalState = create<GlobalState>()((set) => ({
     addErrorNode: (node: Node) => set((state) => ({ errorNodes: [...state.errorNodes, node] })),
     resetNodes: () => set(() => ({ runningNodes: [], successNodes: [], errorNodes: [] })),
     resetNode: (id: string) => set((state) => ({ runningNodes: state.runningNodes.filter((node) => node.id !== id), successNodes: state.successNodes.filter((node) => node.id !== id), errorNodes: state.errorNodes.filter((node) => node.id !== id) })),
+
+    // Co-pilot chat functionality
+    chatHistory: [],
+    addChatMessage: (message: ChatMessage) => set((state) => ({ chatHistory: [...state.chatHistory, message] })),
+    removeChatMessage: (messageId: string) => set((state) => ({ 
+        chatHistory: state.chatHistory.filter(msg => msg.id !== messageId) 
+    })),
+    clearChatHistory: () => set(() => ({ chatHistory: [] })),
+    isAgentActive: false,
+    setIsAgentActive: (active: boolean) => set(() => ({ isAgentActive: active })),
+    agentState: "idle",
+    setAgentState: (state: AgentState) => set(() => ({ agentState: state })),
+    isChatPanelOpen: false,
+    setIsChatPanelOpen: (open: boolean) => set(() => ({ isChatPanelOpen: open })),
+
+    // AI Copilot platform selection
+    selectedPlatforms: ["bazar"],
+    setSelectedPlatforms: (platforms: string[]) => set(() => ({ selectedPlatforms: platforms })),
+    togglePlatform: (platform: string) => set((state) => {
+        const isSelected = state.selectedPlatforms.includes(platform);
+        return {
+            selectedPlatforms: isSelected
+                ? state.selectedPlatforms.filter(p => p !== platform)
+                : [...state.selectedPlatforms, platform]
+        };
+    }),
 }))
